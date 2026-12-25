@@ -78,6 +78,8 @@
         <li>your player ID and any old IDs</li>
         <li>bricks, Dots, homes, property value, XP, level, packs/palettes, streak and ad-free pass
           expiry</li>
+        <li>profile match totals (<code>profileStats</code> wins/played) and the one-time
+          guest-import claim/marker</li>
         <li>purchase verification requests and pending purchases attached to the account</li>
         <li>online stats, leaderboard entry and match payout records</li>
         <li>friends, friend requests, invites and game rooms</li>
@@ -89,10 +91,10 @@
 
       <h2>What stays</h2>
       <ul>
-        <li>Your progress, finished matches and settings live on your phone only, under the app's
-          own storage. Deleting the account does not touch them - the app drops back to guest mode.
-          To remove that data too, uninstall the app or use <em>Clear data</em> in Android
-          settings.</li>
+        <li>The account's local game data (XP, wallet mirrors, local match history and cached
+          stats) is cleared on sign-out/deletion so the app returns to a fresh guest. Device
+          settings, theme and the local install id stay on the phone; to remove those too, uninstall
+          the app or use <em>Clear data</em> in Android settings.</li>
         <li>A SHA-256 hash of any Google Play purchase token (no raw token, no payment details) is
           kept on our server after account deletion only to prevent the same purchase from being
           credited again on a new account.</li>

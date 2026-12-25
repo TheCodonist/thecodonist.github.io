@@ -57,11 +57,14 @@
         <li>the results of finished matches (board size, scores, and win or loss), up to the latest 100</li>
         <li>your settings: theme (light or dark), sound and vibration, board size, computer difficulty</li>
         <li>whether the first-time hint has been shown</li>
-        <li>your local wallet/XP mirrors, ad-watch counter and the retry queue for offline results</li>
+        <li>your local wallet/XP mirrors, profile match history, ad-watch counter and the retry
+          queue for offline results</li>
         <li>if you signed in: your name, email and picture URL, so the app opens already signed in</li>
       </ul>
       <p>This data stays on the device. Uninstalling the app, or clearing its storage in Android
-        settings, removes it. The developer cannot see it.</p>
+        settings, removes it. The developer cannot see it. Signing out clears the account's local
+        game data (XP, wallet, match history, stats) and the Google sign-in cache so the next guest
+        starts fresh; device settings, theme and the local install id stay on the phone.</p>
 
       <h2>If you sign in with Google</h2>
       <p>Google returns four items for this app:</p>
@@ -79,10 +82,16 @@
       <h2>Account and game data on Firebase</h2>
       <p>When you sign in, these items are stored on Google Firebase (Cloud Firestore) so they can
         sync to your account: your profile and player ID, bricks, Dots, homes, XP and level,
-        streak, board colours, online stats and leaderboard entry, friends, invites and rooms,
-        referrals, ad-free pass expiry (<code>noAdsUntil</code>), purchase verification records
-        (see below), and the ledger of currency movements. Guest play sends none of this to the
-        server.</p>
+        streak, board colours, online stats and leaderboard entry, profile match totals
+        (<code>profileStats</code> wins/played), friends, invites and rooms, referrals, ad-free
+        pass expiry (<code>noAdsUntil</code>), purchase verification records (see below), and the
+        ledger of currency movements.</p>
+      <p>Guest play sends none of this to the server. If you played as a guest and then link a
+        fresh account, the app sends a one-time migration summary on that first sign-in: your
+        local finished-match list (board, difficulty, result, time), your palette list, and the
+        install key. The server checks and recomputes XP/palettes/totals from that summary, stores
+        the result, and records a one-time import marker (<code>guestImportClaims</code>, keyed by
+        the install key). Later sign-ins do not resend it.</p>
 
       <h2>Ads</h2>
       <p>The app shows ads through Google AdMob: optional rewarded videos (you tap to watch and
@@ -144,8 +153,9 @@
       <ul>
         <li><strong>Guest:</strong> clear the app's storage in Android settings, or uninstall the
           app.</li>
-        <li><strong>Signed in:</strong> Profile -&gt; Sign out. Your device keeps its own data and
-          you carry on as a guest.</li>
+        <li><strong>Signed in:</strong> Profile -&gt; Sign out. Your account's local game data is
+          cleared and you carry on as a fresh guest; device settings, theme and the install id
+          stay on the phone.</li>
         <li><strong>Delete the account itself:</strong> in the Android app open
           <strong>Profile -&gt; Delete account</strong> and confirm. This deletes the account
           record and all server data listed above immediately and signs you out. You can also use
@@ -153,12 +163,14 @@
           <a href="https://thecodonist.github.io/home-for-home/delete-account/">account deletion page</a>
           or email <a href="mailto:hamayunaziz.codonist@gmail.com?subject=Delete%20my%20Home%20for%20Home%20account">hamayunaziz.codonist@gmail.com</a>
           from the same Google address (email requests are handled within 7 days with a
-          confirmation). The local game data on the phone stays until you clear it.</li>
+          confirmation). The account's local game data is cleared; device settings, theme and the
+          install id stay until you clear storage.</li>
         <li>Purchase token-hash markers (<code>purchases/{tokenHash}</code>) are kept after account
           deletion only to prevent the same Google Play purchase from being credited again. They
           contain no payment details.</li>
-        <li>Deleting the account does not delete the game data on the phone or Google Play's own
-          purchase history; clear the app's storage or uninstall for local data.</li>
+        <li>Deleting the account does not delete device settings/theme/install id on the phone or
+          Google Play's own purchase history; clear the app's storage or uninstall for local
+          data.</li>
       </ul>
 
       <h2>Your rights</h2>
