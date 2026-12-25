@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Privacy policy — Home for Home</title>
+    <title>Privacy policy - Home for Home</title>
     <style>
       body {
         margin: 0;
@@ -42,11 +42,12 @@
   </head>
   <body>
     <main>
-      <h1>Privacy policy — Home for Home</h1>
-      <p class="updated">Last updated: 21 November 2026</p>
-      <p>Home for Home (com.codonist.homeforhome) is a dots-and-boxes puzzle. You can play every
-        mode without an account. Signing in with Google is optional. It exists so your profile,
-        progress and results can belong to you, and because online matches need an identity.</p>
+      <h1>Privacy policy - Home for Home</h1>
+      <p class="updated">Last updated: 25 December 2026</p>
+      <p>Home for Home (com.codonist.homeforhome) is a dots-and-boxes puzzle. You can play offline
+        modes without an account. Signing in with Google is optional. It exists so your profile,
+        progress and results can belong to you, and because online matches and purchases need an
+        identity.</p>
 
       <h2>Data kept on your device</h2>
       <p>The app saves these items in local storage on the phone:</p>
@@ -56,6 +57,7 @@
         <li>the results of finished matches (board size, scores, and win or loss), up to the latest 100</li>
         <li>your settings: theme (light or dark), sound and vibration, board size, computer difficulty</li>
         <li>whether the first-time hint has been shown</li>
+        <li>your local wallet/XP mirrors, ad-watch counter and the retry queue for offline results</li>
         <li>if you signed in: your name, email and picture URL, so the app opens already signed in</li>
       </ul>
       <p>This data stays on the device. Uninstalling the app, or clearing its storage in Android
@@ -74,24 +76,64 @@
         app, and the sign-in token is handled by Google's Firebase SDK on your device, not written
         into the game's saved data.</p>
 
+      <h2>Account and game data on Firebase</h2>
+      <p>When you sign in, these items are stored on Google Firebase (Cloud Firestore) so they can
+        sync to your account: your profile and player ID, bricks, Dots, homes, XP and level,
+        streak, board colours, online stats and leaderboard entry, friends, invites and rooms,
+        referrals, ad-free pass expiry (<code>noAdsUntil</code>), purchase verification records
+        (see below), and the ledger of currency movements. Guest play sends none of this to the
+        server.</p>
+
+      <h2>Ads</h2>
+      <p>The app shows ads through Google AdMob: optional rewarded videos (you tap to watch and
+        receive bricks), end-of-match interstitials and a bottom banner. A one-time ad-free pass
+        removes automatic ads (banner and forced interstitials); rewarded videos remain optional.</p>
+      <p>Google's User Messaging Platform (UMP) asks for consent where required (EEA/UK/Switzerland)
+        before ads are requested, and <strong>Settings - Ad privacy settings</strong> re-opens that
+        form where Google requires a change/withdraw entry point. Google Mobile Ads and its
+        partners may collect device information (including the advertising ID where permitted), IP
+        address, approximate location derived from IP, and ad interaction data to serve, measure
+        and prevent fraud in ads. Refusing personalised ads still allows non-personalised ads. See
+        <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>
+        and
+        <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google
+        uses information from sites or apps that use its services</a>.</p>
+
+      <h2>Purchases through Google Play</h2>
+      <p>Brick packs and ad-free passes are optional one-time in-app purchases processed by Google
+        Play Billing. The app never receives or stores your card or payment details. Google Play
+        sends the app a purchase token and product id; the app passes them to our Cloud Function
+        (<code>verifyPurchase</code>), which checks the purchase with the Google Play Developer API
+        and grants bricks or pass time to your account.</p>
+      <p>The server stores the product id, Google Play order id, a SHA-256 hash of the purchase
+        token, the grant result and the grant timestamp (<code>purchases/{tokenHash}</code>), plus
+        a short-lived <code>purchaseRequests</code> row that contains the raw token until
+        verification finishes. The raw token is never shown to the web game layer. The hashed token
+        marker is kept after account deletion so the same Google Play purchase cannot be credited
+        again; it is not used for advertising or profiling. Google Play keeps its own purchase
+        history under your Google account; deleting your Home for Home account does not delete
+        Google Play records.</p>
+
       <h2>Who processes it</h2>
-      <p>Google LLC handles the sign-in and the account record through Google Sign-In and Firebase
-        Authentication. See
+      <p>Google LLC handles sign-in and account data through Google Sign-In, Firebase Authentication
+        and Cloud Firestore; ads through Google Mobile Ads and its consent SDK; and payments
+        through Google Play Billing and the Google Play Developer API. See
         <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.
-        Google is the only third party involved. There is no analytics, no crash reporting, no
-        advertising and no other server, and no gameplay data leaves the device today.</p>
+        Google is the only third party involved. There is no analytics, no crash reporting and no
+        other server.</p>
       <p class="note">Home for Home's use of information received from Google APIs adheres to the
         <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google
-        API Services User Data Policy</a>, including the Limited Use requirements. The account data
-        is used only to sign you in, to show your name and picture in the profile screen, and to
-        attach your profile and results to your account. It is not used for advertising, not sold,
-        not shared with anyone else, not used to train AI models, and read by no one but the
-        developer.</p>
+        API Services User Data Policy</a>, including the Limited Use requirements. Account data is
+        used only to sign you in, to show your profile, to attach your progress and purchases to
+        your account, and (for ads) as described above. It is not sold, not shared with anyone
+        else, not used to train AI models, and read by no one but the developer.</p>
 
       <h2>What the app does not collect</h2>
       <p>No contacts, Gmail, Drive, Calendar, Photos (only the picture address you already publish
-        on your Google account), location, phone number, advertising id or device identifiers. No
-        ad networks, no trackers, no in-app purchases in this version.</p>
+        on your Google account), precise location, phone number or messages. The app has no
+        analytics or crash reporting SDK. Payment card details never reach the app or the
+        developer. Advertising identifiers and ad interaction data are handled by Google Mobile Ads
+        as described in the Ads section.</p>
 
       <h2>Security</h2>
       <p>Game data lives in the app's private storage on the phone. The account record lives in
@@ -102,35 +144,43 @@
       <ul>
         <li><strong>Guest:</strong> clear the app's storage in Android settings, or uninstall the
           app.</li>
-        <li><strong>Signed in:</strong> Profile → Sign out. Your device keeps its own data and you
-          carry on as a guest.</li>
-        <li><strong>Delete the account itself:</strong> use the
+        <li><strong>Signed in:</strong> Profile -&gt; Sign out. Your device keeps its own data and
+          you carry on as a guest.</li>
+        <li><strong>Delete the account itself:</strong> in the Android app open
+          <strong>Profile -&gt; Delete account</strong> and confirm. This deletes the account
+          record and all server data listed above immediately and signs you out. You can also use
+          the
           <a href="https://thecodonist.github.io/home-for-home/delete-account/">account deletion page</a>
           or email <a href="mailto:hamayunaziz.codonist@gmail.com?subject=Delete%20my%20Home%20for%20Home%20account">hamayunaziz.codonist@gmail.com</a>
-          from the same Google address. The account record (id, name, email, picture address) is
-          deleted within 7 days and you get a confirmation. No other copy exists on any server.</li>
-        <li>Deleting the account does not delete the game data on the phone; clear the app's
-          storage or uninstall for that.</li>
+          from the same Google address (email requests are handled within 7 days with a
+          confirmation). The local game data on the phone stays until you clear it.</li>
+        <li>Purchase token-hash markers (<code>purchases/{tokenHash}</code>) are kept after account
+          deletion only to prevent the same Google Play purchase from being credited again. They
+          contain no payment details.</li>
+        <li>Deleting the account does not delete the game data on the phone or Google Play's own
+          purchase history; clear the app's storage or uninstall for local data.</li>
       </ul>
 
       <h2>Your rights</h2>
       <p>You may ask for a copy of your data, ask for corrections, ask for deletion, or withdraw
-        consent at any time — signing out withdraws consent for the account; the rest of the game
+        consent at any time - signing out withdraws consent for the account; the rest of the game
         keeps working without it. Under the GDPR and UK GDPR you also have the right to object and
         to data portability, and you may complain to your local data protection authority. Under
-        California law, no personal information is sold or shared, and there is no financial
-        incentive offered for data. Requests: email the address below.</p>
+        California law, no personal information is sold or shared (except as described for
+        ads/payment processors), and there is no financial incentive offered for data. Requests:
+        email the address below.</p>
 
       <h2>Children</h2>
       <p>Home for Home is not directed at children under 13 (16 in the EEA and the UK). Signing in
-        needs a Google account, which Google does not offer to younger children. The app does not
-        knowingly collect data from children; if you believe a child has signed in, email the
-        address below and the account will be deleted.</p>
+        needs a Google account, which Google does not offer to younger children, and purchases need
+        a Google Play payment method. The app does not knowingly collect data from children; if
+        you believe a child has signed in, email the address below and the account will be
+        deleted.</p>
 
       <h2>Changes</h2>
-      <p>The date at the top changes whenever this policy does. When online play, leaderboards, ads
-        or in-app purchases arrive, this policy will name every new third party before that version
-        is published, and the in-app release notes will point to the change.</p>
+      <p>The date at the top changes whenever this policy does. This version names the ad (Google
+        Mobile Ads and UMP) and purchase (Google Play Billing) processing that arrive in the next
+        app update; future changes will update the date and the in-app release notes.</p>
 
       <h2>Contact</h2>
       <p>Home for Home is made by Codonist.
