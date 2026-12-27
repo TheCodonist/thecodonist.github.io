@@ -92,6 +92,11 @@
         install key. The server checks and recomputes XP/palettes/totals from that summary, stores
         the result, and records a one-time import marker (<code>guestImportClaims</code>, keyed by
         the install key). Later sign-ins do not resend it.</p>
+      <p><strong>Push notifications:</strong> if you sign in on Android and allow notifications, a
+        Firebase Cloud Messaging device token is stored with your account
+        (<code>pushTokens/{uid}/tokens</code>) so game invites can reach you while the app is
+        closed. The token is removed on sign-out and account deletion. You can turn notifications
+        off in Android settings.</p>
 
       <h2>Ads</h2>
       <p>The app shows ads through Google AdMob: optional rewarded videos (you tap to watch and
